@@ -3,7 +3,7 @@
 Diagnose Linux `E2BIG` argument and environment budget limits before a launch.
 A dependency-free Rust library with a length-only command-line interface.
 
-**Engineering candidate — not released.** Native Linux x86-64, 4 KiB pages,
+**Version 0.1.0.** Native Linux x86-64, 4 KiB pages,
 modern 6.x/7.x kernels, ordinary ELF and supported absolute shebang chains.
 
 ## Quick start
@@ -75,4 +75,4 @@ It changes stack limits only in test children and uses synthetic input.
 See [validation](docs/validation.md) for the evidence and its limits.
 [Development history](docs/history.md) is archival and includes superseded status.
 
-The included Apache-2.0 license text is proposed for this private candidate; public release requires explicit approval. See [distribution](docs/distribution.md).
+Licensed under [Apache-2.0](LICENSE). See [distribution](docs/distribution.md) for packaging and verification.

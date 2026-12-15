@@ -30,4 +30,9 @@ observations, using the same seed. This is a repeat across two environments,
 not 148 independent random cases. The 377 Rust/Python fixtures are conformance
 checks, not 377 independent native experiments. No population accuracy,
 performance superiority, or compatibility outside the tested profile is claimed.
-No released binary has yet been built from this candidate.
+The pre-release CI run [49499118960](https://github.com/avernell/execbudget/actions/runs/49499118960)
+completed successfully on Ubuntu 22.04 and 24.04, including all 74 native
+differential cases and four unknown-chain controls per runner. These results
+apply to commit `a7c5b02b8a3e2bc3a85f6c9d3e988ffcec5dc51b` (0.1.0-dev.1),
+not automatically to the 0.1.0 distribution. The same workflow must pass
+on the final release commit before distribution.
