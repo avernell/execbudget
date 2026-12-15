@@ -1,5 +1,8 @@
 # ExecBudget
 
+[**Avernell Labs**](https://github.com/avernell) · LAB-003 · [Release v0.1.0](https://github.com/avernell/execbudget/releases/tag/v0.1.0)
+
+
 Diagnose Linux `E2BIG` argument and environment budget limits before a launch.
 A dependency-free Rust library with a length-only command-line interface.
 
