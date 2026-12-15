@@ -1,0 +1,5701 @@
+{
+  "mode": "cli",
+  "seed": 505027,
+  "kernel": "7.3.8-arch1-1",
+  "arch": "x86_64",
+  "page_bytes": 4096,
+  "model_sha256": "d45b41776ff8eaa6afc441a6fbb823d2c8fc616f13bb406b68f6c67fc4134d8a",
+  "binary_sha256": "c9806bc454e018946b082e493799e06f8e053badf2d82bac649ec8612b165214",
+  "summary": {
+    "peak_boundary": {
+      "n": 36,
+      "reference_matches": 36,
+      "over_budget": 12,
+      "unexpected": 0,
+      "cli_reference_match": 36,
+      "cli_native_match": 36,
+      "chain_match": 36
+    },
+    "pointer": {
+      "n": 6,
+      "reference_matches": 6,
+      "over_budget": 2,
+      "unexpected": 0,
+      "cli_reference_match": 6,
+      "cli_native_match": 6,
+      "chain_match": 6
+    },
+    "random": {
+      "n": 24,
+      "reference_matches": 24,
+      "over_budget": 10,
+      "unexpected": 0,
+      "cli_reference_match": 24,
+      "cli_native_match": 24,
+      "chain_match": 24
+    },
+    "single": {
+      "n": 8,
+      "reference_matches": 8,
+      "over_budget": 4,
+      "unexpected": 0,
+      "cli_reference_match": 8,
+      "cli_native_match": 8,
+      "chain_match": 8
+    }
+  },
+  "cases": [
+    {
+      "family": "random",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": 0,
+      "tail": [],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "stages_bytes": [
+          19
+        ],
+        "peak_bytes": 19,
+        "headroom_bytes": 131053,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "peak_bytes": 19,
+        "headroom_bytes": 131053,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          19
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 1,
+      "stack_bytes": 8388608,
+      "path_bytes": 198,
+      "argv0_bytes": 100,
+      "tail": [
+        [
+          131072,
+          13
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "argument_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 1704050,
+        "env_bytes": 0,
+        "path_bytes": 199,
+        "pointer_bytes": 112,
+        "argc": 14,
+        "envc": 0,
+        "stages_bytes": [
+          1704361
+        ],
+        "peak_bytes": 1704361,
+        "headroom_bytes": 392791,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 1704050,
+        "env_bytes": 0,
+        "path_bytes": 199,
+        "pointer_bytes": 112,
+        "argc": 14,
+        "envc": 0,
+        "peak_bytes": 1704361,
+        "headroom_bytes": 392791,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          1704361
+        ],
+        "causes": [
+          "argument_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 2,
+      "stack_bytes": 1048576,
+      "path_bytes": 19,
+      "argv0_bytes": 100,
+      "tail": [
+        [
+          8191,
+          25
+        ]
+      ],
+      "env": [
+        [
+          65535,
+          14
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 262144,
+        "argv_bytes": 204901,
+        "env_bytes": 917536,
+        "path_bytes": 20,
+        "pointer_bytes": 352,
+        "argc": 26,
+        "envc": 18,
+        "stages_bytes": [
+          1122809,
+          1122927
+        ],
+        "peak_bytes": 1122927,
+        "headroom_bytes": -860783,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 204901,
+        "env_bytes": 917536,
+        "path_bytes": 20,
+        "pointer_bytes": 352,
+        "argc": 26,
+        "envc": 18,
+        "peak_bytes": 1122927,
+        "headroom_bytes": -860783,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          1122809,
+          1122927
+        ],
+        "causes": [
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 3,
+      "stack_bytes": 33554432,
+      "path_bytes": 20,
+      "argv0_bytes": 0,
+      "tail": [
+        [
+          65535,
+          4
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 6291456,
+        "argv_bytes": 262154,
+        "env_bytes": 0,
+        "path_bytes": 21,
+        "pointer_bytes": 112,
+        "argc": 14,
+        "envc": 0,
+        "stages_bytes": [
+          262287,
+          262331,
+          262530
+        ],
+        "peak_bytes": 262530,
+        "headroom_bytes": 6028926,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 6291456,
+        "argv_bytes": 262154,
+        "env_bytes": 0,
+        "path_bytes": 21,
+        "pointer_bytes": 112,
+        "argc": 14,
+        "envc": 0,
+        "peak_bytes": 262530,
+        "headroom_bytes": 6028926,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          262287,
+          262331,
+          262530
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 4,
+      "stack_bytes": 8388608,
+      "path_bytes": 21,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 22,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "stages_bytes": [
+          31,
+          73,
+          97,
+          296
+        ],
+        "peak_bytes": 296,
+        "headroom_bytes": 2096856,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 22,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "peak_bytes": 296,
+        "headroom_bytes": 2096856,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          31,
+          73,
+          97,
+          296
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 5,
+      "stack_bytes": 1048576,
+      "path_bytes": 22,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [
+        [
+          7,
+          3
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 262144,
+        "argv_bytes": 5,
+        "env_bytes": 24,
+        "path_bytes": 23,
+        "pointer_bytes": 32,
+        "argc": 1,
+        "envc": 3,
+        "stages_bytes": [
+          84,
+          128,
+          149,
+          173,
+          372
+        ],
+        "peak_bytes": 372,
+        "headroom_bytes": 261772,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 5,
+        "env_bytes": 24,
+        "path_bytes": 23,
+        "pointer_bytes": 32,
+        "argc": 1,
+        "envc": 3,
+        "peak_bytes": 372,
+        "headroom_bytes": 261772,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          84,
+          128,
+          149,
+          173,
+          372
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 0,
+      "stack_bytes": 1048576,
+      "path_bytes": 9,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          131072,
+          14
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string",
+          "initial_aggregate"
+        ],
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 1835022,
+        "path_bytes": 10,
+        "pointer_bytes": 120,
+        "argc": 0,
+        "envc": 14,
+        "stages_bytes": [
+          1835153
+        ],
+        "peak_bytes": 1835153,
+        "headroom_bytes": -1573009,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 1835022,
+        "path_bytes": 10,
+        "pointer_bytes": 120,
+        "argc": 0,
+        "envc": 14,
+        "peak_bytes": 1835153,
+        "headroom_bytes": -1573009,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          1835153
+        ],
+        "causes": [
+          "environment_string",
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 1,
+      "stack_bytes": 8388608,
+      "path_bytes": 198,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 199,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "stages_bytes": [
+          208
+        ],
+        "peak_bytes": 208,
+        "headroom_bytes": 2096944,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 199,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "peak_bytes": 208,
+        "headroom_bytes": 2096944,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          208
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 2,
+      "stack_bytes": 8388608,
+      "path_bytes": 19,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [
+        [
+          0,
+          17
+        ],
+        [
+          65535,
+          18
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 1179665,
+        "path_bytes": 20,
+        "pointer_bytes": 288,
+        "argc": 1,
+        "envc": 35,
+        "stages_bytes": [
+          1179978,
+          1180192
+        ],
+        "peak_bytes": 1180192,
+        "headroom_bytes": 916960,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 1179665,
+        "path_bytes": 20,
+        "pointer_bytes": 288,
+        "argc": 1,
+        "envc": 35,
+        "peak_bytes": 1180192,
+        "headroom_bytes": 916960,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          1179978,
+          1180192
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 3,
+      "stack_bytes": 1048576,
+      "path_bytes": 20,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 262144,
+        "argv_bytes": 5,
+        "env_bytes": 0,
+        "path_bytes": 21,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "stages_bytes": [
+          34,
+          74,
+          273
+        ],
+        "peak_bytes": 273,
+        "headroom_bytes": 261871,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 5,
+        "env_bytes": 0,
+        "path_bytes": 21,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "peak_bytes": 273,
+        "headroom_bytes": 261871,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          34,
+          74,
+          273
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 4,
+      "stack_bytes": 1048576,
+      "path_bytes": 21,
+      "argv0_bytes": 131072,
+      "tail": [
+        [
+          511,
+          5
+        ],
+        [
+          131072,
+          9
+        ]
+      ],
+      "env": [
+        [
+          0,
+          17
+        ],
+        [
+          8191,
+          18
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "argument_string",
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 262144,
+        "argv_bytes": 1313290,
+        "env_bytes": 147473,
+        "path_bytes": 22,
+        "pointer_bytes": 400,
+        "argc": 15,
+        "envc": 35,
+        "stages_bytes": [
+          1461185,
+          1330155,
+          1330179,
+          1330378
+        ],
+        "peak_bytes": 1461185,
+        "headroom_bytes": -1199041,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 1313290,
+        "env_bytes": 147473,
+        "path_bytes": 22,
+        "pointer_bytes": 400,
+        "argc": 15,
+        "envc": 35,
+        "peak_bytes": 1461185,
+        "headroom_bytes": -1199041,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          1461185,
+          1330155,
+          1330179,
+          1330378
+        ],
+        "causes": [
+          "argument_string",
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 5,
+      "stack_bytes": 524288,
+      "path_bytes": 22,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "stages_bytes": [
+          32,
+          80,
+          101,
+          125,
+          324
+        ],
+        "peak_bytes": 324,
+        "headroom_bytes": 130748,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "peak_bytes": 324,
+        "headroom_bytes": 130748,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          32,
+          80,
+          101,
+          125,
+          324
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 0,
+      "stack_bytes": 8388608,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          0,
+          6
+        ]
+      ],
+      "env": [
+        [
+          131072,
+          20
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string",
+          "initial_aggregate"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 11,
+        "env_bytes": 2621460,
+        "path_bytes": 10,
+        "pointer_bytes": 216,
+        "argc": 7,
+        "envc": 20,
+        "stages_bytes": [
+          2621697
+        ],
+        "peak_bytes": 2621697,
+        "headroom_bytes": -524545,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 11,
+        "env_bytes": 2621460,
+        "path_bytes": 10,
+        "pointer_bytes": 216,
+        "argc": 7,
+        "envc": 20,
+        "peak_bytes": 2621697,
+        "headroom_bytes": -524545,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          2621697
+        ],
+        "causes": [
+          "environment_string",
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 1,
+      "stack_bytes": 1048576,
+      "path_bytes": 198,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          0,
+          20
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 20,
+        "path_bytes": 199,
+        "pointer_bytes": 168,
+        "argc": 0,
+        "envc": 20,
+        "stages_bytes": [
+          388
+        ],
+        "peak_bytes": 388,
+        "headroom_bytes": 261756,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 20,
+        "path_bytes": 199,
+        "pointer_bytes": 168,
+        "argc": 0,
+        "envc": 20,
+        "peak_bytes": 388,
+        "headroom_bytes": 261756,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          388
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 2,
+      "stack_bytes": 8388608,
+      "path_bytes": 19,
+      "argv0_bytes": 131071,
+      "tail": [],
+      "env": [
+        [
+          131072,
+          3
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 131072,
+        "env_bytes": 393219,
+        "path_bytes": 20,
+        "pointer_bytes": 32,
+        "argc": 1,
+        "envc": 3,
+        "stages_bytes": [
+          524343,
+          393490
+        ],
+        "peak_bytes": 524343,
+        "headroom_bytes": 1572809,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 131072,
+        "env_bytes": 393219,
+        "path_bytes": 20,
+        "pointer_bytes": 32,
+        "argc": 1,
+        "envc": 3,
+        "peak_bytes": 524343,
+        "headroom_bytes": 1572809,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          524343,
+          393490
+        ],
+        "causes": [
+          "environment_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 3,
+      "stack_bytes": 8388608,
+      "path_bytes": 20,
+      "argv0_bytes": 131072,
+      "tail": [
+        [
+          65535,
+          4
+        ]
+      ],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "argument_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 393217,
+        "env_bytes": 0,
+        "path_bytes": 21,
+        "pointer_bytes": 40,
+        "argc": 5,
+        "envc": 0,
+        "stages_bytes": [
+          393278,
+          262250,
+          262449
+        ],
+        "peak_bytes": 393278,
+        "headroom_bytes": 1703874,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 393217,
+        "env_bytes": 0,
+        "path_bytes": 21,
+        "pointer_bytes": 40,
+        "argc": 5,
+        "envc": 0,
+        "peak_bytes": 393278,
+        "headroom_bytes": 1703874,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          393278,
+          262250,
+          262449
+        ],
+        "causes": [
+          "argument_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 4,
+      "stack_bytes": 1048576,
+      "path_bytes": 21,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          131071,
+          16
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 2097152,
+        "path_bytes": 22,
+        "pointer_bytes": 136,
+        "argc": 0,
+        "envc": 16,
+        "stages_bytes": [
+          2097311,
+          2097353,
+          2097377,
+          2097576
+        ],
+        "peak_bytes": 2097576,
+        "headroom_bytes": -1835432,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 2097152,
+        "path_bytes": 22,
+        "pointer_bytes": 136,
+        "argc": 0,
+        "envc": 16,
+        "peak_bytes": 2097576,
+        "headroom_bytes": -1835432,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          2097311,
+          2097353,
+          2097377,
+          2097576
+        ],
+        "causes": [
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 5,
+      "stack_bytes": 8388608,
+      "path_bytes": 22,
+      "argv0_bytes": 131071,
+      "tail": [
+        [
+          511,
+          23
+        ]
+      ],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 142848,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 192,
+        "argc": 24,
+        "envc": 0,
+        "stages_bytes": [
+          143063,
+          12040,
+          12061,
+          12085,
+          12284
+        ],
+        "peak_bytes": 143063,
+        "headroom_bytes": 1954089,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 142848,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 192,
+        "argc": 24,
+        "envc": 0,
+        "peak_bytes": 143063,
+        "headroom_bytes": 1954089,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          143063,
+          12040,
+          12061,
+          12085,
+          12284
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 0,
+      "stack_bytes": 33554432,
+      "path_bytes": 9,
+      "argv0_bytes": 131071,
+      "tail": [],
+      "env": [
+        [
+          7,
+          13
+        ],
+        [
+          131071,
+          16
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 6291456,
+        "argv_bytes": 131072,
+        "env_bytes": 2097256,
+        "path_bytes": 10,
+        "pointer_bytes": 240,
+        "argc": 1,
+        "envc": 29,
+        "stages_bytes": [
+          2228578
+        ],
+        "peak_bytes": 2228578,
+        "headroom_bytes": 4062878,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 6291456,
+        "argv_bytes": 131072,
+        "env_bytes": 2097256,
+        "path_bytes": 10,
+        "pointer_bytes": 240,
+        "argc": 1,
+        "envc": 29,
+        "peak_bytes": 2228578,
+        "headroom_bytes": 4062878,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          2228578
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 1,
+      "stack_bytes": 524288,
+      "path_bytes": 198,
+      "argv0_bytes": 0,
+      "tail": [
+        [
+          511,
+          3
+        ]
+      ],
+      "env": [
+        [
+          8191,
+          11
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1537,
+        "env_bytes": 90123,
+        "path_bytes": 199,
+        "pointer_bytes": 208,
+        "argc": 4,
+        "envc": 22,
+        "stages_bytes": [
+          92067
+        ],
+        "peak_bytes": 92067,
+        "headroom_bytes": 39005,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1537,
+        "env_bytes": 90123,
+        "path_bytes": 199,
+        "pointer_bytes": 208,
+        "argc": 4,
+        "envc": 22,
+        "peak_bytes": 92067,
+        "headroom_bytes": 39005,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          92067
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 2,
+      "stack_bytes": 1048576,
+      "path_bytes": 19,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 20,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "stages_bytes": [
+          29,
+          247
+        ],
+        "peak_bytes": 247,
+        "headroom_bytes": 261897,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 1,
+        "env_bytes": 0,
+        "path_bytes": 20,
+        "pointer_bytes": 8,
+        "argc": 0,
+        "envc": 0,
+        "peak_bytes": 247,
+        "headroom_bytes": 261897,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          29,
+          247
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 3,
+      "stack_bytes": 33554432,
+      "path_bytes": 20,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          8191,
+          8
+        ]
+      ],
+      "env": [
+        [
+          1023,
+          9
+        ],
+        [
+          1023,
+          14
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 6291456,
+        "argv_bytes": 65541,
+        "env_bytes": 23552,
+        "path_bytes": 21,
+        "pointer_bytes": 256,
+        "argc": 9,
+        "envc": 23,
+        "stages_bytes": [
+          89370,
+          89410,
+          89609
+        ],
+        "peak_bytes": 89609,
+        "headroom_bytes": 6201847,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 6291456,
+        "argv_bytes": 65541,
+        "env_bytes": 23552,
+        "path_bytes": 21,
+        "pointer_bytes": 256,
+        "argc": 9,
+        "envc": 23,
+        "peak_bytes": 89609,
+        "headroom_bytes": 6201847,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          89370,
+          89410,
+          89609
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 4,
+      "stack_bytes": 1048576,
+      "path_bytes": 21,
+      "argv0_bytes": 100,
+      "tail": [
+        [
+          8191,
+          16
+        ],
+        [
+          8191,
+          10
+        ]
+      ],
+      "env": [
+        [
+          131071,
+          18
+        ],
+        [
+          8191,
+          12
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 262144,
+        "argv_bytes": 213093,
+        "env_bytes": 2457600,
+        "path_bytes": 22,
+        "pointer_bytes": 456,
+        "argc": 27,
+        "envc": 30,
+        "stages_bytes": [
+          2671171,
+          2671113,
+          2671137,
+          2671336
+        ],
+        "peak_bytes": 2671336,
+        "headroom_bytes": -2409192,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 213093,
+        "env_bytes": 2457600,
+        "path_bytes": 22,
+        "pointer_bytes": 456,
+        "argc": 27,
+        "envc": 30,
+        "peak_bytes": 2671336,
+        "headroom_bytes": -2409192,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          2671171,
+          2671113,
+          2671137,
+          2671336
+        ],
+        "causes": [
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "random",
+      "target": 5,
+      "stack_bytes": 1048576,
+      "path_bytes": 22,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [
+        [
+          131072,
+          8
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string",
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 262144,
+        "argv_bytes": 5,
+        "env_bytes": 1048584,
+        "path_bytes": 23,
+        "pointer_bytes": 72,
+        "argc": 1,
+        "envc": 8,
+        "stages_bytes": [
+          1048684,
+          1048728,
+          1048749,
+          1048773,
+          1048972
+        ],
+        "peak_bytes": 1048972,
+        "headroom_bytes": -786828,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 262144,
+        "argv_bytes": 5,
+        "env_bytes": 1048584,
+        "path_bytes": 23,
+        "pointer_bytes": 72,
+        "argc": 1,
+        "envc": 8,
+        "peak_bytes": 1048972,
+        "headroom_bytes": -786828,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          1048684,
+          1048728,
+          1048749,
+          1048773,
+          1048972
+        ],
+        "causes": [
+          "environment_string",
+          "initial_aggregate",
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65499,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 131036,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 131036,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65500,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 131037,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 131037,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65501,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 131038,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 131038,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131073
+        ],
+        "causes": [
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65435,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130972,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130972,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65436,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130973,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130973,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65437,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130974,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130974,
+        "path_bytes": 10,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131073
+        ],
+        "causes": [
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 1,
+      "stack_bytes": 524288,
+      "path_bytes": 198,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65310,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130847,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130847,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 1,
+      "stack_bytes": 524288,
+      "path_bytes": 198,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65311,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130848,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130848,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 1,
+      "stack_bytes": 524288,
+      "path_bytes": 198,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65312,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130849,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130849,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131073
+        ],
+        "causes": [
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 1,
+      "stack_bytes": 524288,
+      "path_bytes": 198,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65246,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130783,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130783,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 1,
+      "stack_bytes": 524288,
+      "path_bytes": 198,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65247,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130784,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130784,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 1,
+      "stack_bytes": 524288,
+      "path_bytes": 198,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65248,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130785,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130785,
+        "path_bytes": 199,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131073
+        ],
+        "causes": [
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 2,
+      "stack_bytes": 524288,
+      "path_bytes": 19,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65271,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130808,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130853,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130808,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130853,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 2,
+      "stack_bytes": 524288,
+      "path_bytes": 19,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65272,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130809,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130854,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130809,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130854,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 2,
+      "stack_bytes": 524288,
+      "path_bytes": 19,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65273,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130810,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130855,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130810,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130855,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 2,
+      "stack_bytes": 524288,
+      "path_bytes": 19,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65271,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130808,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130917,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130808,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130917,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 2,
+      "stack_bytes": 524288,
+      "path_bytes": 19,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65272,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130809,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130918,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130809,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130918,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 2,
+      "stack_bytes": 524288,
+      "path_bytes": 19,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65273,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130810,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130919,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130810,
+        "path_bytes": 20,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130919,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 3,
+      "stack_bytes": 524288,
+      "path_bytes": 20,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65245,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130782,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130828,
+          130872,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130782,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130828,
+          130872,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 3,
+      "stack_bytes": 524288,
+      "path_bytes": 20,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65246,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130783,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130829,
+          130873,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130783,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130829,
+          130873,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 3,
+      "stack_bytes": 524288,
+      "path_bytes": 20,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65247,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130784,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130830,
+          130874,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130784,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130830,
+          130874,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 3,
+      "stack_bytes": 524288,
+      "path_bytes": 20,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65245,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130782,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130892,
+          130872,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130782,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130892,
+          130872,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 3,
+      "stack_bytes": 524288,
+      "path_bytes": 20,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65246,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130783,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130893,
+          130873,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130783,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130893,
+          130873,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 3,
+      "stack_bytes": 524288,
+      "path_bytes": 20,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65247,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130784,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130894,
+          130874,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130784,
+        "path_bytes": 21,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130894,
+          130874,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 4,
+      "stack_bytes": 524288,
+      "path_bytes": 21,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65222,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130759,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130806,
+          130848,
+          130872,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130759,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130806,
+          130848,
+          130872,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 4,
+      "stack_bytes": 524288,
+      "path_bytes": 21,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65223,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130760,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130807,
+          130849,
+          130873,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130760,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130807,
+          130849,
+          130873,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 4,
+      "stack_bytes": 524288,
+      "path_bytes": 21,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65224,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130761,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130808,
+          130850,
+          130874,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130761,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130808,
+          130850,
+          130874,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 4,
+      "stack_bytes": 524288,
+      "path_bytes": 21,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65222,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130759,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130870,
+          130848,
+          130872,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130759,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130870,
+          130848,
+          130872,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 4,
+      "stack_bytes": 524288,
+      "path_bytes": 21,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65223,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130760,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130871,
+          130849,
+          130873,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130760,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130871,
+          130849,
+          130873,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 4,
+      "stack_bytes": 524288,
+      "path_bytes": 21,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65224,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130761,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130872,
+          130850,
+          130874,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130761,
+        "path_bytes": 22,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130872,
+          130850,
+          130874,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 5,
+      "stack_bytes": 524288,
+      "path_bytes": 22,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65194,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130731,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130779,
+          130827,
+          130848,
+          130872,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130731,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130779,
+          130827,
+          130848,
+          130872,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 5,
+      "stack_bytes": 524288,
+      "path_bytes": 22,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65195,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130732,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130780,
+          130828,
+          130849,
+          130873,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": true
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130732,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130780,
+          130828,
+          130849,
+          130873,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 5,
+      "stack_bytes": 524288,
+      "path_bytes": 22,
+      "argv0_bytes": null,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65196,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130733,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "stages_bytes": [
+          130781,
+          130829,
+          130850,
+          130874,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": true
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 1,
+        "env_bytes": 130733,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 0,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130781,
+          130829,
+          130850,
+          130874,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": true
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 5,
+      "stack_bytes": 524288,
+      "path_bytes": 22,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65194,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130731,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130843,
+          130827,
+          130848,
+          130872,
+          131071
+        ],
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130731,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131071,
+        "headroom_bytes": 1,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130843,
+          130827,
+          130848,
+          130872,
+          131071
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 5,
+      "stack_bytes": 524288,
+      "path_bytes": 22,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65195,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130732,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130844,
+          130828,
+          130849,
+          130873,
+          131072
+        ],
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130732,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131072,
+        "headroom_bytes": 0,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130844,
+          130828,
+          130849,
+          130873,
+          131072
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "peak_boundary",
+      "target": 5,
+      "stack_bytes": 524288,
+      "path_bytes": 22,
+      "argv0_bytes": 64,
+      "tail": [],
+      "env": [
+        [
+          65535,
+          1
+        ],
+        [
+          65196,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130733,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "stages_bytes": [
+          130845,
+          130829,
+          130850,
+          130874,
+          131073
+        ],
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 65,
+        "env_bytes": 130733,
+        "path_bytes": 23,
+        "pointer_bytes": 24,
+        "argc": 1,
+        "envc": 2,
+        "peak_bytes": 131073,
+        "headroom_bytes": -1,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          130845,
+          130829,
+          130850,
+          130874,
+          131073
+        ],
+        "causes": [
+          "rewrite_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 0,
+      "stack_bytes": 8388608,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          131071,
+          1
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 131077,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "stages_bytes": [
+          131103
+        ],
+        "peak_bytes": 131103,
+        "headroom_bytes": 1966049,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 131077,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "peak_bytes": 131103,
+        "headroom_bytes": 1966049,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131103
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 0,
+      "stack_bytes": 8388608,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [
+        [
+          131071,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131072,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "stages_bytes": [
+          131103
+        ],
+        "peak_bytes": 131103,
+        "headroom_bytes": 1966049,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131072,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "peak_bytes": 131103,
+        "headroom_bytes": 1966049,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131103
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 0,
+      "stack_bytes": 8388608,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          131072,
+          1
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "argument_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 131078,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "stages_bytes": [
+          131104
+        ],
+        "peak_bytes": 131104,
+        "headroom_bytes": 1966048,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 131078,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "peak_bytes": 131104,
+        "headroom_bytes": 1966048,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131104
+        ],
+        "causes": [
+          "argument_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 0,
+      "stack_bytes": 8388608,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [
+        [
+          131072,
+          1
+        ]
+      ],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "stages_bytes": [
+          131104
+        ],
+        "peak_bytes": 131104,
+        "headroom_bytes": 1966048,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 10,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "peak_bytes": 131104,
+        "headroom_bytes": 1966048,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131104
+        ],
+        "causes": [
+          "environment_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 5,
+      "stack_bytes": 8388608,
+      "path_bytes": 22,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          131071,
+          1
+        ]
+      ],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 131077,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "stages_bytes": [
+          131116,
+          131160,
+          131181,
+          131205,
+          131404
+        ],
+        "peak_bytes": 131404,
+        "headroom_bytes": 1965748,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 131077,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "peak_bytes": 131404,
+        "headroom_bytes": 1965748,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131116,
+          131160,
+          131181,
+          131205,
+          131404
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 5,
+      "stack_bytes": 8388608,
+      "path_bytes": 22,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [
+        [
+          131071,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131072,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "stages_bytes": [
+          131116,
+          131160,
+          131181,
+          131205,
+          131404
+        ],
+        "peak_bytes": 131404,
+        "headroom_bytes": 1965748,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131072,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "peak_bytes": 131404,
+        "headroom_bytes": 1965748,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          131116,
+          131160,
+          131181,
+          131205,
+          131404
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 5,
+      "stack_bytes": 8388608,
+      "path_bytes": 22,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          131072,
+          1
+        ]
+      ],
+      "env": [],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "argument_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 131078,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "stages_bytes": [
+          131117,
+          131161,
+          131182,
+          131206,
+          131405
+        ],
+        "peak_bytes": 131405,
+        "headroom_bytes": 1965747,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 131078,
+        "env_bytes": 0,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 2,
+        "envc": 0,
+        "peak_bytes": 131405,
+        "headroom_bytes": 1965747,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131117,
+          131161,
+          131182,
+          131206,
+          131405
+        ],
+        "causes": [
+          "argument_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "single",
+      "target": 5,
+      "stack_bytes": 8388608,
+      "path_bytes": 22,
+      "argv0_bytes": 4,
+      "tail": [],
+      "env": [
+        [
+          131072,
+          1
+        ]
+      ],
+      "chain": [
+        {
+          "interpreter_bytes": 21,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 20,
+          "option_bytes": null
+        },
+        {
+          "interpreter_bytes": 19,
+          "option_bytes": 3
+        },
+        {
+          "interpreter_bytes": 198,
+          "option_bytes": null
+        }
+      ],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "stages_bytes": [
+          131117,
+          131161,
+          131182,
+          131206,
+          131405
+        ],
+        "peak_bytes": 131405,
+        "headroom_bytes": 1965747,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 23,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "peak_bytes": 131405,
+        "headroom_bytes": 1965747,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131117,
+          131161,
+          131182,
+          131206,
+          131405
+        ],
+        "causes": [
+          "environment_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "pointer",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          0,
+          14500
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 131072,
+        "argv_bytes": 14505,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 116008,
+        "argc": 14501,
+        "envc": 0,
+        "stages_bytes": [
+          130523
+        ],
+        "peak_bytes": 130523,
+        "headroom_bytes": 549,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 14505,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 116008,
+        "argc": 14501,
+        "envc": 0,
+        "peak_bytes": 130523,
+        "headroom_bytes": 549,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          130523
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "pointer",
+      "target": 0,
+      "stack_bytes": 524288,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          0,
+          14600
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate"
+        ],
+        "budget_bytes": 131072,
+        "argv_bytes": 14605,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 116808,
+        "argc": 14601,
+        "envc": 0,
+        "stages_bytes": [
+          131423
+        ],
+        "peak_bytes": 131423,
+        "headroom_bytes": -351,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 131072,
+        "argv_bytes": 14605,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 116808,
+        "argc": 14601,
+        "envc": 0,
+        "peak_bytes": 131423,
+        "headroom_bytes": -351,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131423
+        ],
+        "causes": [
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "pointer",
+      "target": 0,
+      "stack_bytes": 8388608,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          0,
+          232000
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 232005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 1856008,
+        "argc": 232001,
+        "envc": 0,
+        "stages_bytes": [
+          2088023
+        ],
+        "peak_bytes": 2088023,
+        "headroom_bytes": 9129,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 232005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 1856008,
+        "argc": 232001,
+        "envc": 0,
+        "peak_bytes": 2088023,
+        "headroom_bytes": 9129,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          2088023
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "pointer",
+      "target": 0,
+      "stack_bytes": 8388608,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          0,
+          233000
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 233005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 1864008,
+        "argc": 233001,
+        "envc": 0,
+        "stages_bytes": [
+          2097023
+        ],
+        "peak_bytes": 2097023,
+        "headroom_bytes": 129,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 233005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 1864008,
+        "argc": 233001,
+        "envc": 0,
+        "peak_bytes": 2097023,
+        "headroom_bytes": 129,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          2097023
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "pointer",
+      "target": 0,
+      "stack_bytes": 33554432,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          0,
+          699000
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "within_budget",
+        "causes": [],
+        "budget_bytes": 6291456,
+        "argv_bytes": 699005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 5592008,
+        "argc": 699001,
+        "envc": 0,
+        "stages_bytes": [
+          6291023
+        ],
+        "peak_bytes": 6291023,
+        "headroom_bytes": 433,
+        "synthetic_argv0": false
+      },
+      "observed": "within_budget",
+      "native": {
+        "errno": 0,
+        "exit": 0,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 6291456,
+        "argv_bytes": 699005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 5592008,
+        "argc": 699001,
+        "envc": 0,
+        "peak_bytes": 6291023,
+        "headroom_bytes": 433,
+        "verdict": "within_budget",
+        "stages_bytes": [
+          6291023
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 0,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    },
+    {
+      "family": "pointer",
+      "target": 0,
+      "stack_bytes": 33554432,
+      "path_bytes": 9,
+      "argv0_bytes": 4,
+      "tail": [
+        [
+          0,
+          700000
+        ]
+      ],
+      "env": [],
+      "chain": [],
+      "reference": {
+        "verdict": "over_budget",
+        "causes": [
+          "initial_aggregate"
+        ],
+        "budget_bytes": 6291456,
+        "argv_bytes": 700005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 5600008,
+        "argc": 700001,
+        "envc": 0,
+        "stages_bytes": [
+          6300023
+        ],
+        "peak_bytes": 6300023,
+        "headroom_bytes": -8567,
+        "synthetic_argv0": false
+      },
+      "observed": "over_budget",
+      "native": {
+        "errno": 7,
+        "exit": 111,
+        "signal": 0
+      },
+      "reference_match": true,
+      "cli": {
+        "budget_bytes": 6291456,
+        "argv_bytes": 700005,
+        "env_bytes": 0,
+        "path_bytes": 10,
+        "pointer_bytes": 5600008,
+        "argc": 700001,
+        "envc": 0,
+        "peak_bytes": 6300023,
+        "headroom_bytes": -8567,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          6300023
+        ],
+        "causes": [
+          "initial_aggregate"
+        ],
+        "synthetic_argv0": false
+      },
+      "cli_exit": 2,
+      "cli_reference_match": true,
+      "cli_native_match": true,
+      "chain_match": true
+    }
+  ],
+  "unknown_controls": [
+    {
+      "expected": {
+        "verdict": "unknown",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 0,
+        "path_bytes": 26,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "stages_bytes": [
+          39
+        ],
+        "peak_bytes": 39,
+        "headroom_bytes": 2097113,
+        "synthetic_argv0": false
+      },
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 0,
+        "path_bytes": 26,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "peak_bytes": 39,
+        "headroom_bytes": 2097113,
+        "verdict": "unknown",
+        "stages_bytes": [
+          39
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 26,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "stages_bytes": [
+          131120
+        ],
+        "peak_bytes": 131120,
+        "headroom_bytes": 1966032,
+        "synthetic_argv0": false
+      },
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 26,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "peak_bytes": 131120,
+        "headroom_bytes": 1966032,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131120
+        ],
+        "causes": [
+          "environment_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "verdict": "unknown",
+        "causes": [],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 0,
+        "path_bytes": 26,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "stages_bytes": [
+          39
+        ],
+        "peak_bytes": 39,
+        "headroom_bytes": 2097113,
+        "synthetic_argv0": false
+      },
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 0,
+        "path_bytes": 26,
+        "pointer_bytes": 8,
+        "argc": 1,
+        "envc": 0,
+        "peak_bytes": 39,
+        "headroom_bytes": 2097113,
+        "verdict": "unknown",
+        "stages_bytes": [
+          39
+        ],
+        "causes": [],
+        "synthetic_argv0": false
+      },
+      "match": true
+    },
+    {
+      "expected": {
+        "verdict": "over_budget",
+        "causes": [
+          "environment_string"
+        ],
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 26,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "stages_bytes": [
+          131120
+        ],
+        "peak_bytes": 131120,
+        "headroom_bytes": 1966032,
+        "synthetic_argv0": false
+      },
+      "cli": {
+        "budget_bytes": 2097152,
+        "argv_bytes": 5,
+        "env_bytes": 131073,
+        "path_bytes": 26,
+        "pointer_bytes": 16,
+        "argc": 1,
+        "envc": 1,
+        "peak_bytes": 131120,
+        "headroom_bytes": 1966032,
+        "verdict": "over_budget",
+        "stages_bytes": [
+          131120
+        ],
+        "causes": [
+          "environment_string"
+        ],
+        "synthetic_argv0": false
+      },
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+name: Validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build and test
+        env:
+          EXECBUDGET_TEST_LIVE_PROFILE: '1'
+        run: |
+          rustc --version
+          cargo --version
+          uname -r
+          cargo test --locked --offline
+          python3 -m unittest discover -s reference -v
+          python3 reference/audit_build005.py
+      - name: Package and verify
+        run: |
+          bash scripts/package.sh
+          (cd dist && sha256sum -c SHA256SUMS)
+          mkdir "$RUNNER_TEMP/execbudget-unpack"
+          tar -xzf dist/execbudget-*-linux-x86_64.tar.gz -C "$RUNNER_TEMP/execbudget-unpack"
+          binary=$(find "$RUNNER_TEMP/execbudget-unpack" -type f -name execbudget)
+          cmp "$binary" target/release/execbudget
+          test "$("$binary" --version)" = "$(target/release/execbudget --version)"
+          python3 reference/cli_campaign.py dist/execbudget-native.json --binary "$binary"
+          python3 - dist/execbudget-native.json <<'PY'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          assert len(r['cases']) == 74 and len(r['unknown_controls']) == 4
+          assert all(c['reference_match'] and c['cli_reference_match'] and c['cli_native_match'] and c['chain_match'] for c in r['cases'])
+          assert all(c['match'] for c in r['unknown_controls'])
+          PY
+      - name: Upload verified package and evidence
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: execbudget-${{ matrix.os }}
+          path: |
+            dist/*.tar.gz
+            dist/SHA256SUMS
+            dist/execbudget-native.json
+          if-no-files-found: error
+          retention-days: 14
